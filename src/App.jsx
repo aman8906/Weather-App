@@ -12,16 +12,16 @@ function App() {
   const [cityName, setCityName] = useState("");
   const [weatherIcon, setWeatherIcon] = useState("01d");
 
-  const API_KEY = "VALUE";
+  const API_KEY = "62e99241422a568cf03e39950497af79";
 
   const fetchWeather = async () => {
     console.log(search);
     if (!search) return;
     setLoading(true);
-    try {
-      const { data } = await axios.get(
-        `https://api.openweathermap.org/data/2.5/weather?q=${search}&units=metric&appid=${API_KEY}`
-      );
+     try {
+    const { data } = await axios.get(
+      `https://api.openweathermap.org/data/2.5/weather?q=${search}&appid=${API_KEY}&units=metric`
+    );
       console.log(data);
       if (data.cod === 200) {
         setTemperature(data.main.temp);
